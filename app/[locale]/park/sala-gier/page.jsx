@@ -7,30 +7,11 @@ import { IoIosFootball } from "react-icons/io";
 import { GiCyberEye } from "react-icons/gi";
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.gameroom",
-  });
-
-  const path = routing.pathnames["/park/sala-gier"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park/sala-gier", namespace: "metadata.gameroom" });
 }
 export default function Gry() {
   const t = useTranslations("gameroom");

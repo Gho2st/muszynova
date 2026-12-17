@@ -8,6 +8,8 @@ export const routing = defineRouting({
   // Domyślny język, gdy żaden nie pasuje
   defaultLocale: "pl",
   localePrefix: "as-needed", // lub 'as-needed', w zależności od potrzeb
+  // hreflang generujemy w metadanych (lib/seo.js) z poprawnym kodem "uk"
+  alternateLinks: false,
   // Tłumaczenie ścieżek dla każdego języka
   pathnames: {
     "/": {

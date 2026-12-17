@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import Header from "@/app/UI/Header";
 import Cards from "./Cards";
+import { pageMetadata } from "@/lib/seo";
 
 const TABLE_HEADER_STYLES =
   "hidden sm:grid grid-cols-4 bg-gray-100 text-gray-700 font-semibold text-sm sm:text-base py-3 px-4 rounded-t-lg";
@@ -16,19 +15,7 @@ const CONTAINER_STYLES = "mx-auto px-4 sm:px-6 xl:px-24 max-w-7xl";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata.pricing" });
-
-  const path = routing.pathnames["/cennik"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: { canonical: canonicalUrl },
-  };
+  return pageMetadata({ locale, path: "/cennik", namespace: "metadata.pricing" });
 }
 
 export default function PricingPage() {

@@ -7,31 +7,11 @@ import { FaPeopleGroup } from "react-icons/fa6";
 import { FaHandsHelping } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.playroom",
-  });
-
-  const path = routing.pathnames["/park/sala-zabaw"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park/sala-zabaw", namespace: "metadata.playroom" });
 }
 export default function Sala() {
   const t = useTranslations("playground");

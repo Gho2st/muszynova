@@ -4,7 +4,7 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/privacy"],
+        disallow: ["/admin", "/*/admin"],
       },
     ],
     sitemap: `https://muszynova.pl/sitemap.xml`,

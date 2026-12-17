@@ -11,6 +11,7 @@ import Modal from "../UI/Modal";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { ToastContainer } from "react-toastify";
+import { DEFAULT_OG_IMAGE, SITE_URL, hreflang } from "@/lib/seo";
 
 const font = Poppins({
   subsets: ["latin"],
@@ -21,16 +22,13 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Domyślne metadane; strony nadpisują tytuł, opis, canonical i Open Graph
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
-    url: "https://muszynova.pl/",
-    title: "Muszynova",
-    description: "Sport and Fun for young and old at a nOvy level",
-    images: "https://muszynova.pl/opengraph-image.png",
-  },
-  other: {
-    preload: `<link rel="preload" as="image" href="/Muszynova-hotel.webp" type="image/webp" />`,
+    siteName: "Muszynova",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -46,7 +44,7 @@ export default async function LocaleLayout({ children, params }) {
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale}>
+    <html lang={hreflang(locale)}>
       <head>
         <Script id="consent-default" strategy="beforeInteractive">
           {`

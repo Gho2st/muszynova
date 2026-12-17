@@ -7,31 +7,11 @@ import { MdOutlinePeopleAlt } from "react-icons/md";
 import { MdSportsGymnastics } from "react-icons/md";
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.fitness",
-  });
-
-  const path = routing.pathnames["/park/fitness"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park/fitness", namespace: "metadata.fitness" });
 }
 
 export default function Fitness() {

@@ -6,32 +6,12 @@ import { MdFoodBank } from "react-icons/md";
 import { MdOutlineSportsCricket } from "react-icons/md";
 import { MdOutlineWifiChannel } from "react-icons/md";
 import Card from "../../UI/Card";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.aboutus",
-  });
-
-  const path = routing.pathnames["/o-nas"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/o-nas", namespace: "metadata.aboutus" });
 }
 
 export default function About() {

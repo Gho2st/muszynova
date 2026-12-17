@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
+import { DEFAULT_OG_IMAGE, hreflang } from "@/lib/seo";
 
 export const revalidate = 86400; // 24h
 export const dynamicParams = false;
@@ -107,7 +108,7 @@ export async function generateMetadata({ params }) {
   const languages = { "x-default": `/blog/${post.slug}` };
   allTranslations.forEach((t) => {
     if (t.locale === "pl") languages["pl"] = `/blog/${t.slug}`;
-    else languages[t.locale] = `/${t.locale}/blog/${t.slug}`;
+    else languages[hreflang(t.locale)] = `/${t.locale}/blog/${t.slug}`;
   });
 
   const canonical =
@@ -121,8 +122,10 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: post.title,
       description: post.excerpt || "",
-      images: post.coverImage ? [post.coverImage] : [],
+      images: [post.coverImage || DEFAULT_OG_IMAGE],
       type: "article",
+      url: canonical,
+      siteName: "Muszynova",
     },
     alternates: { canonical, languages },
   };

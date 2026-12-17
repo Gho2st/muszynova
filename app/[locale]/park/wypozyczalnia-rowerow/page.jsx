@@ -7,30 +7,11 @@ import { FaBicycle } from "react-icons/fa"; // Ikona roweruimport { TbClock24 } 
 import { TbClock24 } from "react-icons/tb";
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.bikerental",
-  });
-
-  const path = routing.pathnames["/park/wypozyczalnia-rowerow"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park/wypozyczalnia-rowerow", namespace: "metadata.bikerental" });
 }
 
 export default function Wypozyczalnia() {

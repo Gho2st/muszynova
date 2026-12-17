@@ -7,30 +7,11 @@ import { IoGitNetworkOutline } from "react-icons/io5";
 import Button from "@/app/UI/Buttons/Button";
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.gym",
-  });
-
-  const path = routing.pathnames["/park/silownia"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park/silownia", namespace: "metadata.gym" });
 }
 export default function Silownia() {
   const t = useTranslations("gym");

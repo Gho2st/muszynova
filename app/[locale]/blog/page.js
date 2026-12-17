@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
     pl: "/blog",
     en: "/en/blog",
     sk: "/sk/blog",
-    ua: "/ua/blog",
+    uk: "/ua/blog",
     de: "/de/blog",
   };
 
@@ -33,6 +33,8 @@ export async function generateMetadata({ params }) {
       title: `${t("header")} | Muszynova`,
       description: t("text"),
       type: "website",
+      url: canonical,
+      siteName: "Muszynova",
     },
     alternates: { canonical, languages },
   };

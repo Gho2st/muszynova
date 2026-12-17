@@ -13,31 +13,12 @@ import { TbBowling } from "react-icons/tb";
 import Card from "../../UI/Card";
 import { useTranslations } from "next-intl";
 import { FaPlaystation } from "react-icons/fa";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import { MdCheckCircle } from "react-icons/md";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.park",
-  });
-
-  const path = routing.pathnames["/park"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://muszynova.pl${path}`
-      : `https://muszynova.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  const { locale } = await params;
+  return pageMetadata({ locale, path: "/park", namespace: "metadata.park" });
 }
 
 export default function Park() {
