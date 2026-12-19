@@ -15,6 +15,23 @@ import {
 } from "react-icons/fa";
 import { IoLogoGoogle, IoIosArrowUp } from "react-icons/io";
 
+const CLOSE_HOUR = 21;
+
+// Wyjątki od stałych godzin: godzina zamknięcia albo null = nieczynne cały dzień.
+// Treść okienka z informacją jest osobno w app/UI/Modal.jsx
+const SPECIAL_CLOSE_HOURS = {
+  "2026-12-24": null,
+  "2026-12-25": null,
+  "2026-12-31": 18,
+};
+
+function getCloseHour(date) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const key = `${date.getFullYear()}-${month}-${day}`;
+  return key in SPECIAL_CLOSE_HOURS ? SPECIAL_CLOSE_HOURS[key] : CLOSE_HOUR;
+}
+
 export default function Footer() {
   const t = useTranslations("footer");
 
@@ -22,15 +39,23 @@ export default function Footer() {
   const [isParkOpen, setIsParkOpen] = useState(false);
   const [isGymOpen, setIsGymOpen] = useState(false);
   const [isRestaurantOpen, setIsRestaurantOpen] = useState(false);
+  const [closeHour, setCloseHour] = useState(CLOSE_HOUR);
 
   const checkStatuses = () => {
     const now = new Date();
     const hour = now.getHours();
 
-    setIsParkOpen(hour >= 11 && hour < 21);
-    setIsGymOpen(hour >= 11 && hour < 21);
-    setIsRestaurantOpen(hour >= 12 && hour < 21);
+    const close = getCloseHour(now); // null = nieczynne
+
+    setCloseHour(close);
+    setIsParkOpen(close !== null && hour >= 11 && hour < close);
+    setIsGymOpen(close !== null && hour >= 11 && hour < close);
+    setIsRestaurantOpen(close !== null && hour >= 12 && hour < close);
   };
+
+  // Dzisiejsze godziny, np. "11:00 – 21:00"; "—" gdy nieczynne
+  const todayHours = (open) =>
+    closeHour === null ? "—" : `${open}:00 – ${closeHour}:00`;
 
   useEffect(() => {
     checkStatuses();
@@ -164,7 +189,7 @@ export default function Footer() {
                       isParkOpen ? "text-green-500" : "text-red-500"
                     }`}
                   />
-                  <span className="font-medium">11:00 – 21:00</span>
+                  <span className="font-medium">{todayHours(11)}</span>
                 </div>
               </div>
 
@@ -177,7 +202,7 @@ export default function Footer() {
                         isGymOpen ? "text-green-500" : "text-red-500"
                       }`}
                     />
-                    <span className="font-medium">11:00 - 21:00</span>
+                    <span className="font-medium">{todayHours(11)}</span>
                   </div>
                 </div>
                 <div className="flex flex-col gap-1 text-xs text-gray-400 pl-1">
@@ -194,7 +219,7 @@ export default function Footer() {
                         isRestaurantOpen ? "text-green-500" : "text-red-500"
                       }`}
                     />
-                    <span className="font-medium">12:00 – 21:00</span>
+                    <span className="font-medium">{todayHours(12)}</span>
                   </div>
                 </div>
                 <div className="flex flex-col gap-1 text-xs text-gray-400 pl-1">
