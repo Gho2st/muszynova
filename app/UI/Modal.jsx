@@ -1,23 +1,31 @@
 "use client";
 import { useEffect, useState } from "react";
 
+// Każda informacja znika sama po dacie `until`
+const NOTICES = [
+  {
+    text: "24–25 grudnia 2026 park i restauracja nieczynne.",
+    until: "2026-12-26T00:00:00",
+  },
+  {
+    text: "31 grudnia 2026 (Sylwester) park i restauracja czynne do godz. 18:00.",
+    until: "2027-01-01T00:00:00",
+  },
+];
+
 export default function Modal() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [notices, setNotices] = useState([]);
 
   useEffect(() => {
     const now = new Date();
-    const endDate = new Date("2026-11-02T00:00:00");
-
-    if (now < endDate) {
-      setIsOpen(true);
-    }
+    setNotices(NOTICES.filter(({ until }) => now < new Date(until)));
   }, []);
 
   const handleClose = () => {
-    setIsOpen(false);
+    setNotices([]);
   };
 
-  if (!isOpen) return null;
+  if (notices.length === 0) return null;
 
   return (
     <div
@@ -40,16 +48,18 @@ export default function Modal() {
         </button>
 
         <div className="text-center">
-          <div className="text-5xl mb-4">🍽️</div>
+          <div className="text-5xl mb-4">🎄</div>
           <h2
             id="restaurant-modal-title"
             className="text-2xl font-semibold text-gray-900 mb-3"
           >
             Informacja
           </h2>
-          <p className="text-gray-600 mb-2 leading-relaxed">
-            1 listopada 2026 park i restauracja nieczynne.
-          </p>
+          {notices.map(({ text }) => (
+            <p key={text} className="text-gray-600 mb-2 leading-relaxed">
+              {text}
+            </p>
+          ))}
           <p className="text-gray-600 mb-6 leading-relaxed">
             Przepraszamy za utrudnienia.
           </p>
