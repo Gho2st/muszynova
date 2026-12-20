@@ -13,6 +13,9 @@ const NOTICES = [
   },
 ];
 
+// Po świętach życzenia znikają, zostaje samo podziękowanie
+const WISHES_UNTIL = "2026-12-27T00:00:00";
+
 export default function Modal() {
   const [notices, setNotices] = useState([]);
 
@@ -26,6 +29,11 @@ export default function Modal() {
   };
 
   if (notices.length === 0) return null;
+
+  const closingText =
+    new Date() < new Date(WISHES_UNTIL)
+      ? "Dziękujemy za wyrozumiałość i życzymy Państwu spokojnych, radosnych Świąt Bożego Narodzenia. Do zobaczenia!"
+      : "Dziękujemy za wyrozumiałość. Do zobaczenia!";
 
   return (
     <div
@@ -61,7 +69,7 @@ export default function Modal() {
             </p>
           ))}
           <p className="text-gray-600 mb-6 leading-relaxed">
-            Przepraszamy za utrudnienia.
+            {closingText}
           </p>
 
           <button
