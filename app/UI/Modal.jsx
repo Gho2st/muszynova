@@ -16,12 +16,24 @@ const NOTICES = [
 // Po świętach życzenia znikają, zostaje samo podziękowanie
 const WISHES_UNTIL = "2026-12-27T00:00:00";
 
+const SEEN_KEY = "notice-seen:";
+
 export default function Modal() {
   const [notices, setNotices] = useState([]);
 
   useEffect(() => {
     const now = new Date();
-    setNotices(NOTICES.filter(({ until }) => now < new Date(until)));
+    const active = NOTICES.filter(({ until }) => now < new Date(until));
+    if (active.length === 0) return;
+
+    // Pokazujemy raz na wizytę: zmiana języka przeładowuje layout,
+    // ale okienko nie wyskakuje drugi raz.
+    const key = SEEN_KEY + active.map(({ until }) => until).join("|");
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    setNotices(active);
   }, []);
 
   const handleClose = () => {
